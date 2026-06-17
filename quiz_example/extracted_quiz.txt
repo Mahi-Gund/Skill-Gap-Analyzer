@@ -1,0 +1,44 @@
+Scenario-Based Quiz for Tech Roles
+Product Manager
+Your company's food delivery app is losing users. Analytics show users leave before placing an order. What would you do first?
+A. Add more restaurants
+B. Conduct user research and identify the drop-off point ✅
+C. Increase marketing budget
+D. Hire more developers
+Purpose: Tests product thinking and decision-making.
+Backend Developer
+A website becomes slow when 10,000 users access it simultaneously. What is the most appropriate solution?
+A. Increase image size
+B. Use caching and load balancing ✅
+C. Remove the database
+D. Add more frontend pages
+Purpose: Tests scalability knowledge.
+Frontend Developer
+A webpage looks perfect on desktop but breaks on mobile devices. What should you use?
+A. Responsive Design (Media Queries) ✅
+B. More animations
+C. More backend APIs
+D. Larger fonts only
+Purpose: Tests responsive web design concepts.
+UI/UX Designer
+Users cannot find the Checkout button on an e-commerce website. What should be your first step?
+A. Change database schema
+B. Conduct usability testing ✅
+C. Add more products
+D. Increase server capacity
+Purpose: Tests user-centered design thinking.
+Full Stack Developer
+The login page loads correctly, but users cannot log in. Which layer would you investigate?
+A. Only frontend
+B. Only backend
+C. Frontend, API, Database, and Authentication Service ✅
+D. UI colors
+Purpose: Tests end-to-end problem-solving.
+Anti-Gravity Product Thinking Question
+Imagine scientists invent an anti-gravity device that allows people to float. You are a Product Manager. What product would you build?
+Expected ideas:
+- Floating transportation service
+- Anti-gravity sports platform
+- Emergency rescue system
+- Tourism experience
+Purpose: Tests creativity, innovation, and problem-solving.

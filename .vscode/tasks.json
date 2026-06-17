@@ -1,0 +1,78 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Backend (FastAPI)",
+            "type": "shell",
+            "command": "backend\\venv\\Scripts\\uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^ERROR"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Started server process",
+                    "endsPattern": "Application startup complete"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "group": "servers",
+                "label": "Backend :8000"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Start Frontend (HTTP Server)",
+            "type": "shell",
+            "command": "backend\\venv\\Scripts\\python -m http.server 8080 --directory frontend",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "group": "servers",
+                "label": "Frontend :8080"
+            },
+            "group": "build"
+        },
+        {
+            "label": "🚀 Start All Servers",
+            "dependsOn": [
+                "Start Backend (FastAPI)",
+                "Start Frontend (HTTP Server)"
+            ],
+            "dependsOrder": "parallel",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Stop All Servers",
+            "type": "shell",
+            "command": "Get-Process -Name 'python' -ErrorAction SilentlyContinue | Stop-Process -Force; Get-NetTCPConnection -LocalPort 8000,8080 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }; Write-Host 'Servers stopped.'",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

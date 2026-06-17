@@ -1,0 +1,31 @@
+const fs = require('fs');
+let content = fs.readFileSync('frontend/app.js', 'utf8');
+const replacements = {
+    'brain-circuit': 'fa-solid fa-brain',
+    'sun': 'fa-solid fa-sun',
+    'moon': 'fa-solid fa-moon',
+    'loader-2': 'fa-solid fa-spinner fa-spin',
+    'file-text': 'fa-solid fa-file-lines',
+    'target': 'fa-solid fa-bullseye',
+    'zap': 'fa-solid fa-bolt',
+    'check-circle-2': 'fa-solid fa-circle-check',
+    'alert-circle': 'fa-solid fa-circle-exclamation',
+    'map': 'fa-solid fa-map-location-dot',
+    'party-popper': 'fa-solid fa-champagne-glasses',
+    'book-open': 'fa-solid fa-book-open',
+    'clock': 'fa-solid fa-clock',
+    'graduation-cap': 'fa-solid fa-graduation-cap',
+    'arrow-right': 'fa-solid fa-arrow-right',
+    'play': 'fa-solid fa-play',
+    'video': 'fa-solid fa-video',
+    'play-circle': 'fa-solid fa-circle-play',
+    'external-link': 'fa-solid fa-arrow-up-right-from-square'
+};
+for (const [lucide_name, fa_class] of Object.entries(replacements)) {
+    const re = new RegExp('<i data-lucide="' + lucide_name + '" className="(.*?)"></i>', 'g');
+    content = content.replace(re, '<i className="$1 ' + fa_class + '"></i>');
+}
+content = content.replace(/<i data-lucide=\{darkMode \? "sun" : "moon"\} className="w-5 h-5 text-slate-600 dark:text-slate-300"><\/i>/g, '<i className={`fa-solid ${darkMode ? "fa-sun" : "fa-moon"} text-xl text-slate-600 dark:text-slate-300`}></i>');
+content = content.replace(/animate-spin/g, '');
+fs.writeFileSync('frontend/app.js', content);
+console.log('done');
